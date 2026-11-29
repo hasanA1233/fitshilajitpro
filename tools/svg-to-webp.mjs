@@ -14,13 +14,12 @@ const out = join(root, 'assets/img');
 const special = {};
 // Extra smaller widths for responsive srcset.
 const extraWidths = { 'hero-mountains': [800], 'resin-drop': [480] };
-const THUMB_SMALL = 400; // every thumb-*.svg also gets a 400px version
 
 for (const f of readdirSync(src).filter((n) => n.endsWith('.svg'))) {
   const name = f.slice(0, -4);
   const dir = special[name] || out;
   const tasks = [[join(dir, `${name}.webp`), null]];
-  for (const w of (extraWidths[name] || (name.startsWith('thumb-') ? [THUMB_SMALL] : []))) tasks.push([join(dir, `${name}-${w}.webp`), w]);
+  for (const w of (extraWidths[name] || [])) tasks.push([join(dir, `${name}-${w}.webp`), w]);
   for (const [file, w] of tasks) {
     let img = sharp(join(src, f), { density: 144 });
     const meta = await sharp(join(src, f)).metadata();

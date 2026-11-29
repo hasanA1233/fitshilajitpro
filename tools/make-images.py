@@ -75,32 +75,6 @@ write('resin-drop', (
     + minerals + '</svg>'))
 
 
-# ---------- article thumbnails: shared scene + one gold line motif each ----------
-ICONS = {
-    'what-is-shilajit': 'M50 12C50 12 24 44 24 62a26 26 0 0 0 52 0C76 44 50 12 50 12Z M38 62a12 12 0 0 0 12 12',
-    'shilajit-benefits': 'M50 34a16 16 0 1 0 0.01 0Z M50 12v10 M50 78v10 M12 50h10 M78 50h10 M23 23l7 7 M70 70l7 7 M77 23l-7 7 M30 70l-7 7',
-    'how-to-take-shilajit-resin': 'M20 44h50v14a25 25 0 0 1-50 0z M70 50h6a9 9 0 0 1 0 18h-8 M34 16c-5 7 5 11 0 18 M48 16c-5 7 5 11 0 18 M16 90h62',
-    'best-time-to-take-shilajit': 'M50 18a32 32 0 1 0 0.01 0Z M50 30v20l14 10 M50 12v4 M50 84v4',
-    'shilajit-for-men': 'M10 84L40 36l14 20 10-14 26 42Z M40 36V14l16 7-16 7',
-    'shilajit-for-women': 'M50 80C38 66 38 44 50 26C62 44 62 66 50 80Z M50 80C34 78 20 66 16 48C34 50 46 62 50 80Z M50 80C66 78 80 66 84 48C66 50 54 62 50 80Z',
-    'shilajit-for-athletes': 'M18 50h64 M26 36v28 M34 28v44 M74 36v28 M66 28v44',
-    'shilajit-side-effects': 'M50 12L80 24V48C80 68 66 80 50 88C34 80 20 68 20 48V24Z M36 50l10 10 20-22',
-    'how-to-spot-fake-shilajit': 'M42 16a26 26 0 1 0 0.01 0Z M61 61L86 86 M42 28C42 28 30 42 30 50a12 12 0 0 0 24 0C54 42 42 28 42 28Z',
-    'altai-vs-himalayan-shilajit': 'M4 80L26 42l18 30 M56 80L76 30l20 50 M50 22v8 M50 40v8 M50 58v8 M50 76v6',
-    'shilajit-and-fulvic-acid': 'M50 22a8 8 0 1 0 0.01 0Z M24 62a8 8 0 1 0 0.01 0Z M76 62a8 8 0 1 0 0.01 0Z M50 80a6 6 0 1 0 0.01 0Z M45 36L29 56 M55 36L71 56 M32 66l14 10 M68 66l-14 10',
-    'shilajit-resin-vs-capsules-vs-powder': 'M14 70L36 48a10 10 0 0 1 14 14L28 84a10 10 0 0 1-14-14Z M25 59l14 14 M58 40h28v40a6 6 0 0 1-6 6H64a6 6 0 0 1-6-6Z M56 32h32v8H56Z',
-}
-for slug, d in ICONS.items():
-    w, h = 800, 500
-    write('thumb-' + slug, (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{defs(w, h)}'
-        f'<rect width="{w}" height="{h}" fill="url(#sky)"/>'
-        f'<circle cx="400" cy="210" r="190" fill="url(#sun)"/>'
-        + ranges(w, h, 84) +
-        f'<circle cx="400" cy="220" r="118" fill="#FFFFFF" stroke="{BORDER}" stroke-width="2"/>'
-        f'<circle cx="400" cy="220" r="104" fill="none" stroke="{GOLD}" stroke-width="1.5" opacity=".6"/>'
-        f'<g transform="translate(330 150) scale(1.4)" fill="none" stroke="{GOLD_D}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="{d}"/></g>'
-        '</svg>'))
-
+# Article card thumbnails are photo-based now: see tools/make-photo-thumbs.py
 
 print('SVG sources written to', SRC)

@@ -50,3 +50,8 @@ https://www.purehimalayanshilajit.com/?ref=4878
   (كيبدل غير البلوكات بين <!-- layout:... --> فكل الصفحات)
 - الصور: python3 tools/make-images.py  ومن بعد  node tools/svg-to-webp.mjs  (خاص sharp)
 - فالصفحة الرئيسية، قسم المراجعة (#review) فيه TODO مخبي: زيد تجربتك الشخصية.
+
+صور المقالات (thumbnails):
+- السكريبت: tools/make-photo-thumbs.py (خاص Pillow:  pip3 install pillow)
+- مقال جديد؟ زيد سطر واحد فـ THUMBS فوق السكريبت (الصورة، layout، badge، العنوان، alt)
+  ومن بعد:  python3 tools/make-photo-thumbs.py --preview /tmp/preview-thumbnails.png
