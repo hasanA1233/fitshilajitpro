@@ -26,6 +26,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 #   badge  : 2-3 words, shown in uppercase. Start with "⚠ " to get a warning icon.
 # --------------------------------------------------------------------------------------------
 THUMBS = {
+    'shilajit-gummies': ('drops', 'photo', 'Do they work?', ['Shilajit', 'Gummies?'],
+        'Shilajit liquid drops on dark rock with the title Shilajit Gummies: Do They Work'),
     'what-is-shilajit': ('resin', 'cut', "Beginner's guide", ['What Is', 'Shilajit?'],
         'Jar of purified shilajit resin with the title What Is Shilajit'),
     'shilajit-benefits': ('woman', 'photo', 'What research says', ['Real Benefits', 'or Hype?'],
