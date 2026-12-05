@@ -26,6 +26,16 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 #   badge  : 2-3 words, shown in uppercase. Start with "⚠ " to get a warning icon.
 # --------------------------------------------------------------------------------------------
 THUMBS = {
+    'best-shilajit-supplement': ('woman', 'photo', 'Top brands 2026', ['Best Shilajit', 'Supplement'],
+        'Smiling woman after a workout with the title Best Shilajit Supplement: Top Brands 2026'),
+    'best-shilajit-drops': ('drops', 'photo', 'Top picks 2026', ['Best Shilajit', 'Drops'],
+        'Bottles of liquid shilajit drops on dark rock with the title Best Shilajit Drops'),
+    'best-shilajit-capsules': ('resin', 'cut', 'Pills vs resin', ['Best Shilajit', 'Capsules'],
+        'Jar of shilajit resin with the title Best Shilajit Capsules: Pills vs Resin'),
+    'best-purified-shilajit': ('soft', 'cut', 'Lab-tested', ['Best Purified', 'Shilajit'],
+        'Jar of soft shilajit resin with the title Best Purified Shilajit: Lab-Tested'),
+    'best-gold-grade-shilajit': ('resin', 'cut', 'Label decoded', ['Gold Grade', 'Shilajit?'],
+        'Jar of shilajit resin with the title Gold Grade Shilajit: Label Decoded'),
     'best-shilajit-for-men': ('drops', 'photo', 'Top picks 2026', ['Best Shilajit', 'for Men'],
         'Shilajit drops on dark rock with the title Best Shilajit for Men: Top Picks 2026'),
     'best-shilajit-for-women': ('woman', 'photo', 'Safe picks 2026', ['Best Shilajit', 'for Women'],
