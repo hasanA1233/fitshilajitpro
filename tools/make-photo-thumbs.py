@@ -26,6 +26,14 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 #   badge  : 2-3 words, shown in uppercase. Start with "⚠ " to get a warning icon.
 # --------------------------------------------------------------------------------------------
 THUMBS = {
+    'shilajit-honey-sticks': ('soft', 'cut', 'Worth it?', ['Shilajit', 'Honey Sticks'],
+        'Jar of soft shilajit resin with the title Shilajit Honey Sticks: Worth It'),
+    'shilajit-coffee-and-tea': ('drops', 'photo', 'Easy recipes', ['Shilajit', 'Coffee & Tea'],
+        'Shilajit drops on dark rock with the title Shilajit Coffee and Tea: Easy Recipes'),
+    'where-to-buy-shilajit': ('resin', 'cut', 'Buyer guide', ['Where to Buy', 'Shilajit'],
+        'Jar of shilajit resin with the title Where to Buy Shilajit'),
+    'is-shilajit-worth-it': ('woman', 'photo', 'Honest answer', ['Is Shilajit', 'Worth It?'],
+        'Smiling woman after a workout with the title Is Shilajit Worth It: An Honest Answer'),
     'best-shilajit-supplement': ('woman', 'photo', 'Top brands 2026', ['Best Shilajit', 'Supplement'],
         'Smiling woman after a workout with the title Best Shilajit Supplement: Top Brands 2026'),
     'best-shilajit-drops': ('drops', 'photo', 'Top picks 2026', ['Best Shilajit', 'Drops'],
