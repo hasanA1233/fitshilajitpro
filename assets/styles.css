@@ -312,3 +312,9 @@ thead th{background:var(--stone);border-top:0;font-weight:600}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .mt{margin-top:28px}
 .mt-sm{margin-top:10px}
+
+/* Editorial rating line (quick answer box) */
+.rating-line{margin:.35rem 0 .6rem;font-size:.95rem;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.rating-line .stars{color:#E0A526;letter-spacing:2px;font-size:1.1rem;line-height:1}
+.rating-line .stars__half{display:inline-block;width:.5em;overflow:hidden;vertical-align:bottom}
+.rating-line__by{color:var(--muted);font-size:.85rem}
