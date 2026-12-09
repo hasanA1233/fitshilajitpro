@@ -16,18 +16,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AFF = 'href="/go/shilajit" data-aff rel="sponsored nofollow noopener" target="_blank"'
 
 HEAD = '''<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css">'''
 
-LOGO_MARK = ('<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12.5" fill="#1C1A17"/>'
-             '<path d="M5 18l5-7 3 4 3.2-5.2L21 18" fill="none" stroke="#B8893B" stroke-width="1.8" '
+LOGO_MARK = ('<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12.5" fill="#3E5641"/>'
+             '<path d="M5 18l5-7 3 4 3.2-5.2L21 18" fill="none" stroke="#E7C58F" stroke-width="1.8" '
              'stroke-linejoin="round" stroke-linecap="round"/></svg>')
 
 NAV = [('Home', '/'), ('Benefits', '/blog/shilajit-benefits/'), ('Guides', '/blog/'),
        ('Reviews', '/#review'), ('FAQ', '/#faq')]
 
 HEADER = '''<a class="skip" href="#main">Skip to content</a>
-<div class="topbar">Independent review site, not the official store. We may earn a commission from links on this site. <a href="/affiliate-disclosure/">Affiliate disclosure</a></div>
+<div class="topbar"><span>Independent shilajit reviews · Lab reports explained · Updated December 2026</span> <span class="topbar__note">Not the official store · <a href="/affiliate-disclosure/">Affiliate disclosure</a></span></div>
 <header class="site-header">
 <div class="container header-inner">
 <a href="/" class="logo" aria-label="FitShilajitPro home">{logo}FitShilajit<span>Pro</span></a>
@@ -48,6 +48,7 @@ FOOTER = '''<footer class="site-footer">
 <div class="footer-grid">
 <div class="footer-about">
 <a href="/" class="logo">FitShilajit<span>Pro</span></a>
+<p class="footer-tag">Independent shilajit reviews</p>
 <p>FitShilajitPro is an independent, reader-supported guide to shilajit. We are not the manufacturer or seller of any product we write about. When you buy through links on this site we may earn an affiliate commission at no extra cost to you.</p>
 </div>
 <div class="footer-col">
@@ -123,7 +124,7 @@ def main():
     for rel in pages:
         with open(rel) as f:
             s = f.read()
-        s = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#FAF8F5">', s)
+        s = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#F6F2EA">', s)
         # legacy patterns are only used the first time (before markers exist)
         s = put(s, 'head', HEAD,
                 r'(?:<link rel="preconnect"[^>]*>\n)*(?:<link href="https://fonts\.googleapis\.com[^>]*>\n)?<link rel="stylesheet" href="/assets/style\.css">', rel)
