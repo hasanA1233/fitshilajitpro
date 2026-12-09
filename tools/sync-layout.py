@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Single source for the shared layout (head assets, top bar, header, menu, footer).
 
-Edit the templates below, then run from the project root:
+Edit the templates below, then run from the project root.
+After changing assets/styles.css, bump the ?v= number in HEAD (browsers cache /assets/* for a day):
     python3 tools/sync-layout.py
 Every *.html page gets the blocks between <!-- layout:NAME --> ... <!-- /layout:NAME --> rewritten.
 Page content, titles, meta tags and JSON-LD are never touched.
@@ -17,7 +18,7 @@ AFF = 'href="/go/shilajit" data-aff rel="sponsored nofollow noopener" target="_b
 
 HEAD = '''<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css">'''
+<link rel="stylesheet" href="/assets/styles.css?v=20261209">'''
 
 LOGO_MARK = ('<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12.5" fill="#3E5641"/>'
              '<path d="M5 18l5-7 3 4 3.2-5.2L21 18" fill="none" stroke="#E7C58F" stroke-width="1.8" '
