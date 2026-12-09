@@ -318,3 +318,6 @@ thead th{background:var(--stone);border-top:0;font-weight:600}
 .rating-line .stars{color:#E0A526;letter-spacing:2px;font-size:1.1rem;line-height:1}
 .rating-line .stars__half{display:inline-block;width:.5em;overflow:hidden;vertical-align:bottom}
 .rating-line__by{color:var(--muted);font-size:.85rem}
+
+/* Second affiliate pick (Natural Shilajit) */
+.aff-box--alt{border-left-color:var(--muted)}
