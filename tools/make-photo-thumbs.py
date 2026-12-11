@@ -21,11 +21,17 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 # --------------------------------------------------------------------------------------------
 # CONTENT: slug -> (photo, layout, badge, [line 1, line 2], alt text)
 #   photo  : key of PHOTOS below
-#   layout : "cut"   = transparent product PNG, centred on the right with a shadow
-#            "photo" = opaque photo covering the right 55%, fading into the dark side
+#   layout : "cut"     = transparent product PNG, centred on the right with a shadow
+#            "photo"   = opaque photo covering the right 55%, fading into the dark side
+#            "graphic" = no photo; a drawn graphic on the right (PHOTOS[...]['draw']: 'rating' or 'coupon').
+#                        Use it for brands we have no licensed product photos of.
 #   badge  : 2-3 words, shown in uppercase. Start with "⚠ " to get a warning icon.
 # --------------------------------------------------------------------------------------------
 THUMBS = {
+    'natural-shilajit-review': ('rating', 'graphic', 'Our review', ['Natural Shilajit', 'Review'],
+        'Editorial rating card with the title Natural Shilajit Review'),
+    'natural-shilajit-coupon': ('coupon', 'graphic', 'Dec 2026 offers', ['Natural Shilajit', 'Coupon'],
+        'Coupon ticket graphic with the title Natural Shilajit Coupon'),
     'shilajit-honey-sticks': ('soft', 'cut', 'Worth it?', ['Shilajit', 'Honey Sticks'],
         'Jar of soft shilajit resin with the title Shilajit Honey Sticks: Worth It'),
     'shilajit-coffee-and-tea': ('drops', 'photo', 'Easy recipes', ['Shilajit', 'Coffee & Tea'],
@@ -87,6 +93,8 @@ PHOTOS = {
     'soft': {'file': 'product-soft-resin.png'},
     'drops': {'file': 'product-sun-dried.png', 'focus': (600, 1392)},
     'woman': {'file': 'woman-workout-stone.png', 'focus': (140, 606)},
+    'rating': {'draw': 'rating'},   # drawn editorial-score card (no product photo)
+    'coupon': {'draw': 'coupon'},   # drawn coupon ticket (no product photo)
 }
 
 # --------------------------------------------------------------------------------------------
@@ -207,6 +215,85 @@ def place_photo(img, photo):
     return (PHOTO_X, 0, W, H)
 
 
+def star(img, d, cx, cy, r, fill, clip=1.0):
+    """5-point star; clip < 1 draws only the left part (partial star)."""
+    import math
+    pts = []
+    for i in range(10):
+        a = -math.pi / 2 + i * math.pi / 5
+        rr = r if i % 2 == 0 else r * 0.45
+        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+    if clip >= 1:
+        d.polygon(pts, fill=fill)
+        return
+    layer = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(layer).polygon(pts, fill=255)
+    ImageDraw.Draw(layer).rectangle((cx - r + 2 * r * clip, 0, W, H), fill=0)
+    img.paste(Image.new('RGB', (W, H), fill), (0, 0), layer)
+
+
+def place_graphic(img, kind, rating=None):
+    """Drawn graphic on the right (no photo). Returns its box."""
+    d = ImageDraw.Draw(img)
+    x0, y0, x1, y1 = 432, 96, 762, 404
+    # soft shadow
+    sh = Image.new('L', (W, H), 0)
+    sy0, sy1 = (y0 + 40, y1 - 40) if kind == 'coupon' else (y0, y1)
+    ImageDraw.Draw(sh).rounded_rectangle((x0 + 6, sy0 + 14, x1 + 6, sy1 + 18), radius=26, fill=150)
+    img.paste(Image.new('RGB', (W, H), (8, 7, 6)), (0, 0), sh.filter(ImageFilter.GaussianBlur(16)))
+    d = ImageDraw.Draw(img)
+    if kind == 'rating':
+        d.rounded_rectangle((x0, y0, x1, y1), radius=26, fill=CREAM)
+        f_big = font(FONT_HEAD, 132)
+        f_sm = font(FONT_HEAD, 46)
+        f_lab = font(FONT_BADGE, 17)
+        num = rating or '4.4'
+        bw = d.textbbox((0, 0), num, font=f_big)
+        sw = d.textbbox((0, 0), '/ 5', font=f_sm)
+        total = (bw[2] - bw[0]) + 14 + (sw[2] - sw[0])
+        tx = (x0 + x1 - total) / 2
+        top = y0 + 52
+        d.text((tx - bw[0], top - bw[1]), num, font=f_big, fill=INK)
+        d.text((tx + (bw[2] - bw[0]) + 14 - sw[0], top + (bw[3] - bw[1]) - (sw[3] - sw[1]) - sw[1]), '/ 5', font=f_sm, fill=(110, 102, 91))
+        val = float(num)
+        cx0 = (x0 + x1) / 2 - 2 * 46
+        for i in range(5):
+            star(img, d, cx0 + i * 46, 300, 19, (226, 216, 200))
+            part = max(0.0, min(1.0, val - i))
+            if part > 0:
+                star(img, d, cx0 + i * 46, 300, 19, GOLD, clip=part)
+        lab = 'EDITORIAL SCORE'
+        lw = text_w(d, lab, f_lab, spacing=2)
+        draw_spaced(d, ((x0 + x1 - lw) / 2, 344), lab, f_lab, (110, 102, 91), 2)
+    elif kind == 'coupon':
+        notch = 26
+        cut_x = x0 + 118
+        m = Image.new('L', (W, H), 0)
+        md = ImageDraw.Draw(m)
+        md.rounded_rectangle((x0, y0 + 40, x1, y1 - 40), radius=22, fill=255)
+        for cy in (y0 + 40, y1 - 40):   # real notches: cut out of the ticket shape
+            md.ellipse((cut_x - notch, cy - notch, cut_x + notch, cy + notch), fill=0)
+        img.paste(Image.new('RGB', (W, H), CREAM), (0, 0), m)
+        d = ImageDraw.Draw(img)
+        for yy in range(y0 + 74, y1 - 70, 16):
+            d.line((cut_x, yy, cut_x, yy + 8), fill=(190, 178, 160), width=3)
+        f_pct = font(FONT_HEAD, 112)
+        b = d.textbbox((0, 0), '%', font=f_pct)
+        d.text(((x0 + cut_x - (b[2] - b[0])) / 2 - b[0], (y0 + y1 - (b[3] - b[1])) / 2 - b[1]), '%', font=f_pct, fill=GOLD)
+        f1 = font(FONT_HEAD, 54)
+        f2 = font(FONT_BADGE, 16)
+        mid = (cut_x + x1) / 2
+        t1 = 'Save'
+        b1 = d.textbbox((0, 0), t1, font=f1)
+        d.text((mid - (b1[2] - b1[0]) / 2 - b1[0], 196 - b1[1]), t1, font=f1, fill=INK)
+        for j, line in enumerate(('VERIFIED', 'OFFERS ONLY')):
+            lw = text_w(d, line, f2, spacing=2)
+            draw_spaced(d, (mid - lw / 2, 268 + j * 26), line, f2, (110, 102, 91), 2)
+    else:
+        raise SystemExit(f'unknown graphic {kind!r}')
+    return (x0, y0, x1, y1)
+
+
 def badge(img, label, y=46):
     d = ImageDraw.Draw(img)
     warn = label.startswith('⚠')
@@ -272,6 +359,10 @@ def render(slug):
         img = glow(img, CUT_CENTER, 210, 0.42)
         mountain_line(img)
         box = place_cut(img, photo)
+    elif layout == 'graphic':
+        img = glow(img, (597, 250), 220, 0.30)
+        mountain_line(img)
+        box = place_graphic(img, photo['draw'])
     elif layout == 'photo':
         img = glow(img, (PHOTO_X + 40, 250), 200, 0.30)
         box = place_photo(img, photo)
@@ -282,8 +373,8 @@ def render(slug):
     size, text_right = headline(img, lines, badge_bottom + 16, 404)
     footer_url(img)
     # safety check: text column must never reach the photo
-    photo_left = box[0] if layout == 'cut' else PHOTO_X + 10
-    if text_right > photo_left or TEXT_X + TEXT_MAX_W > (box[0] if layout == 'cut' else PHOTO_X + 12):
+    photo_left = box[0] if layout in ('cut', 'graphic') else PHOTO_X + 10
+    if text_right > photo_left or TEXT_X + TEXT_MAX_W > (box[0] if layout in ('cut', 'graphic') else PHOTO_X + 12):
         raise SystemExit(f'{slug}: text (right edge {text_right}) overlaps the photo (left edge {photo_left})')
     return img, size
 
