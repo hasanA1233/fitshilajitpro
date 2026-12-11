@@ -339,3 +339,11 @@ tbody tr:nth-child(even) td{background:#FBF9F5}
 
 /* Second affiliate pick (Natural Shilajit) */
 .aff-box--alt{border-left-color:var(--muted)}
+
+/* Product image gallery (review pages) */
+.gallery{margin:22px 0 6px}
+.gallery__main{width:100%;height:auto;border-radius:var(--radius-lg);border:1px solid var(--border);background:#F1F1F1;box-shadow:var(--shadow)}
+.gallery__row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.gallery__row img{width:100%;height:auto;border-radius:10px;border:1px solid var(--border);background:#F1F1F1}
+.gallery figcaption{padding:6px 2px 0}
+@media (min-width:720px){.gallery__row{gap:14px;margin-top:14px}}

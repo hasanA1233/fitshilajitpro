@@ -28,10 +28,10 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 #   badge  : 2-3 words, shown in uppercase. Start with "⚠ " to get a warning icon.
 # --------------------------------------------------------------------------------------------
 THUMBS = {
-    'natural-shilajit-review': ('rating', 'graphic', 'Our review', ['Natural Shilajit', 'Review'],
-        'Editorial rating card with the title Natural Shilajit Review'),
-    'natural-shilajit-coupon': ('coupon', 'graphic', 'Dec 2026 offers', ['Natural Shilajit', 'Coupon'],
-        'Coupon ticket graphic with the title Natural Shilajit Coupon'),
+    'natural-shilajit-review': ('nat-box', 'photo', 'Our review', ['Natural Shilajit', 'Review'],
+        'Natural Shilajit resin jar in its open box with the title Natural Shilajit Review'),
+    'natural-shilajit-coupon': ('nat-tabs', 'photo', 'Dec 2026 offers', ['Natural Shilajit', 'Coupon'],
+        'Natural Shilajit tablets box with the title Natural Shilajit Coupon'),
     'shilajit-honey-sticks': ('soft', 'cut', 'Worth it?', ['Shilajit', 'Honey Sticks'],
         'Jar of soft shilajit resin with the title Shilajit Honey Sticks: Worth It'),
     'shilajit-coffee-and-tea': ('drops', 'photo', 'Easy recipes', ['Shilajit', 'Coffee & Tea'],
@@ -93,6 +93,8 @@ PHOTOS = {
     'soft': {'file': 'product-soft-resin.png'},
     'drops': {'file': 'product-sun-dried.png', 'focus': (600, 1392)},
     'woman': {'file': 'woman-workout-stone.png', 'focus': (140, 606)},
+    'nat-box': {'file': 'natural-resin-box.png', 'focus': (60, 1020)},   # © Natural Shilajit (affiliate media)
+    'nat-tabs': {'file': 'natural-tablets.png', 'focus': (60, 870)},     # © Natural Shilajit (affiliate media)
     'rating': {'draw': 'rating'},   # drawn editorial-score card (no product photo)
     'coupon': {'draw': 'coupon'},   # drawn coupon ticket (no product photo)
 }
