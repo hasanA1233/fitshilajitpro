@@ -16,7 +16,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 AFF = 'href="/go/shilajit" data-aff rel="sponsored nofollow noopener" target="_blank"'
 
-HEAD = '''<meta name="p:domain_verify" content="5c414d6a6869e29ad7397fa765f871e2"/>
+HEAD = '''<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3QNK9CV0HN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3QNK9CV0HN');
+</script>
+<meta name="p:domain_verify" content="5c414d6a6869e29ad7397fa765f871e2"/>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v=20261209">'''
